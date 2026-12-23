@@ -1,28 +1,28 @@
 class Solution {
-    public String stoneGameIII(int[] st) {
-
-        int n = st.length;
-        int[] dp = new int[n + 1];
+    public String stoneGameIII(int[] stoneValue) {
+        int n = stoneValue.length;
+        int[] dp = new int[4]; // rolling window for i, i+1, i+2, i+3
 
         for (int i = n - 1; i >= 0; i--) {
+            int best = Integer.MIN_VALUE;
+            int take = 0;
 
-            int sum = 0;
-            dp[i] = Integer.MIN_VALUE;
-
-            for (int j = i; j < Math.min(i + 3, n); j++) {
-
-                sum += st[j];
-
-                dp[i] = Math.max(dp[i], sum - dp[j + 1]);
+            for (int k = 1; k <= 3 && i + k <= n; k++) {
+                take += stoneValue[i + k - 1];
+                int opponentLead = (i + k == n) ? 0 : dp[(i + k) % 4];
+                best = Math.max(best, take - opponentLead);
             }
+
+            dp[i % 4] = best;
         }
 
-        if (dp[0] > 0)
+        int aliceLead = dp[0];
+        if (aliceLead > 0) {
             return "Alice";
-
-        if (dp[0] < 0)
+        } else if (aliceLead < 0) {
             return "Bob";
-
-        return "Tie";
+        } else {
+            return "Tie";
+        }
     }
 }
