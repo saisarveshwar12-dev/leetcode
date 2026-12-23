@@ -1,5 +1,21 @@
 class Solution {
     public int smallestNumber(int n, int t) {
-         while (true) { int x = n;int product = 1;
-            while (x > 0) {product = product * (x % 10);   x = x / 10;}
-            if (product % t == 0) {return n; }n++;} }}
+        for (int x = n; ; x++) {
+            if (digitProduct(x) % t == 0) {
+                return x;
+            }
+        }
+    }
+
+    private int digitProduct(int num) {
+        int product = 1;
+        while (num > 0) {
+            product *= num % 10;
+            if (product == 0) {
+                return 0;
+            }
+            num /= 10;
+        }
+        return product;
+    }
+}
