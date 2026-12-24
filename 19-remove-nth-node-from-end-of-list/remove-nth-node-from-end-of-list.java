@@ -1,23 +1,23 @@
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        if (head == null) {
-            return null;
-        }        
-        int count = 0;
-        ListNode current = head;
-        while (current != null) {
-            count++;
-            current = current.next;
+        ListNode dummy = new ListNode(0, head);
+        ListNode fast = dummy;
+        ListNode slow = dummy;
+
+        // Advance fast by n + 1 steps to maintain a gap of n nodes
+        for (int i = 0; i <= n; i++) {
+            fast = fast.next;
         }
-        
-        if (count == n) {
-            return head.next;
+
+        // Move both pointers until fast reaches the end
+        while (fast != null) {
+            fast = fast.next;
+            slow = slow.next;
         }
-        current = head;
-        for (int i = 1; i < count - n; i++) {
-            current = current.next;
-        }
-        current.next = current.next.next;
-        return head;
+
+        // Remove the nth node from the end
+        slow.next = slow.next.next;
+
+        return dummy.next;
     }
 }
